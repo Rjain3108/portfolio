@@ -13,10 +13,12 @@ jobs:
       - name: Wake up Streamlit
         run: |
           STATUS=$(curl -L -s -o /dev/null -w "%{http_code}" \
-          https://rishabh-integration-developer.streamlit.app/)
-
+            --max-redirs 10 --max-time 10 --retry 3 --retry-delay 2 \
+            https://rishabh-integration-developer.streamlit.app/ || echo "000")
+      
           echo "Status Code: $STATUS"
-
+      
           if [ "$STATUS" != "200" ]; then
+            echo "Streamlit is not reachable (status $STATUS)"
             exit 1
           fi
